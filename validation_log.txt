@@ -1,0 +1,14 @@
+
+=== T01 Normal input (practice-data.csv, 24 rows) ===
+rows read: 24
+  All 24 rows passed schema validation (all required fields present, all enum values within the documented sets).
+
+=== T02 Missing or empty input (synthetic record) ===
+input record: {"application_id": "APPLICATION-9001", "role": "owner", "status": "", "submitted_date": "Submitted Date 1", "reviewer_role": "recruiter"}
+schema problems found: ["missing/empty required field 'status'"]
+  Validator correctly rejected the record and did NOT silently substitute a default status.
+
+=== T03 Constraint violation (viewer attempts a transition) ===
+prior status: 'pending'; attempted record: {"application_id": "APPLICATION-0003", "role": "owner", "status": "closed", "submitted_date": "Submitted Date 3", "reviewer_role": "viewer"}
+transition problems found: ["illegal transition 'pending' -> 'closed' for APPLICATION-0003", "reviewer_role='viewer' is not permitted to change status (attempted 'pending' -> 'closed') for APPLICATION-0003"]
+  Validator correctly rejected the transition on both grounds: it is not in the allowed transition table, and the acting reviewer_role is read-only.

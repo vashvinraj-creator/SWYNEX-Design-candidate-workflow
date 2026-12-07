@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CandidateApplicationRecord",
+  "description": "Schema for one row of the simulated recruitment-portal candidate workflow, derived from data-dictionary.csv.",
+  "type": "object",
+  "required": ["application_id", "role", "status", "submitted_date", "reviewer_role"],
+  "additionalProperties": false,
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "pattern": "^APPLICATION-\\d{4}$",
+      "description": "Synthetic identifier; preserved as text."
+    },
+    "role": {
+      "type": "string",
+      "enum": ["owner", "agent", "requester"],
+      "description": "Submitter / application-owner role (fictional practice value)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "open", "closed", "rejected"],
+      "description": "Current workflow state. 'rejected' is a documented terminal state not present in the sample data."
+    },
+    "submitted_date": {
+      "type": "string",
+      "description": "ISO date/time per the data dictionary. Practice data ships placeholder strings ('Submitted Date N') instead of real ISO-8601 values; this is a documented deviation, not corrected in place."
+    },
+    "reviewer_role": {
+      "type": "string",
+      "enum": ["recruiter", "viewer"],
+      "description": "Role permitted to act on the review. Only 'recruiter' may change status; 'viewer' is read-only."
+    }
+  }
+}
